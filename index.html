@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#92954c">
+  <title>OpenChain — Web3, made accessible</title>
+  <meta name="description" content="A clean, responsive Web3 landing page starter.">
+  <style>
+    :root{--olive:#92954c;--purple:#28145f;--ink:#171717;--muted:#656565;--paper:#fff;--soft:#f6f6f2}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+    .topbar{height:94px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--purple);font-weight:800;font-size:clamp(18px,2vw,26px);letter-spacing:-.8px}
+    .mark{width:38px;height:38px;display:grid;place-items:center;background:var(--purple);color:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);font-size:19px;padding-top:8px}
+    button{font:inherit;cursor:pointer}
+    .connect{border:1px solid #dedede;background:#fff;border-radius:999px;padding:14px 23px;font-weight:650;color:#333;min-width:150px}
+    .connect:hover,.pill:hover{transform:translateY(-1px);box-shadow:0 8px 24px #00000012}
+    .hero{background:var(--olive);color:#fff;min-height:650px;padding:clamp(70px,10vw,130px) 8vw 90px;display:flex;align-items:flex-start;flex-direction:column}
+    .eyebrow{text-transform:uppercase;letter-spacing:2.4px;font-size:12px;font-weight:700;opacity:.85;margin-bottom:25px}
+    h1{font-size:clamp(52px,9.2vw,112px);line-height:.99;letter-spacing:-.075em;font-weight:400;max-width:900px;margin:0 0 34px}
+    .intro{font-size:clamp(16px,2vw,21px);line-height:1.65;max-width:680px;color:#fff;margin:0 0 48px}
+    .actions{display:flex;flex-wrap:wrap;gap:16px}
+    .pill{border:0;border-radius:999px;background:#fff;color:#171717;padding:18px 32px;min-width:190px;font-size:18px;font-weight:700;transition:.2s}
+    .pill.secondary{background:transparent;border:1px solid #ffffffb5;color:#fff}
+    .visuals{padding:60px 8vw;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;background:#fff}
+    .visual{min-height:170px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#071c25,#0d5960);position:relative;display:grid;place-items:center}
+    .visual:nth-child(2){background:radial-gradient(circle at 50% 50%,#d5d5a5,#18383a 65%,#061c23)}
+    .network{width:85%;height:85%;opacity:.8}
+    .section{padding:75px 8vw;background:var(--soft)}
+    .section h2{font-size:clamp(30px,5vw,52px);font-weight:500;letter-spacing:-.05em;margin:0 0 16px}
+    .section p{max-width:650px;color:var(--muted);line-height:1.7}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+    .card{background:#fff;border:1px solid #e9e9e3;border-radius:18px;padding:24px}
+    .card h3{margin:0 0 10px;font-size:18px}
+    .card p{font-size:14px;margin:0}
+    footer{padding:28px 8vw;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#777;font-size:13px}
+    .notice{display:none;margin:18px 8vw 0;padding:15px 18px;border-radius:12px;background:#f1f2e8;color:#333;line-height:1.5}
+    .notice.show{display:block}
+    .status{font-size:13px;color:#777;margin-top:8px;text-align:center}
+    @media(max-width:700px){.topbar{height:82px;padding:0 18px}.brand{font-size:19px}.connect{padding:12px 16px;min-width:0;font-size:14px}.hero{min-height:620px;padding:88px 7vw 75px}h1{font-size:clamp(49px,13vw,76px)}.pill{width:100%;max-width:290px}.visuals{padding:28px 6vw;gap:12px}.visual{min-height:115px}.cards{grid-template-columns:1fr}.section{padding:60px 7vw}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="OpenChain home"><span class="mark">O</span><span>OpenChain</span></a>
+    <div>
+      <button class="connect" id="connectBtn">Connect Wallet</button>
+      <div class="status" id="walletStatus">Wallet not connected</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">A simpler Web3 experience</div>
+      <h1>Any Wallet.<br>Any Dapp.<br>Any Chain.</h1>
+      <p class="intro">Explore decentralized technology through a clear, accessible interface. Connect a wallet to view your public address, or learn how rewards and asset migrations work.</p>
+      <div class="actions">
+        <button class="pill" id="rewardsBtn">Explore Rewards</button>
+        <button class="pill secondary" id="migrationBtn">Learn About Migration</button>
+      </div>
+    </section>
+
+    <section class="visuals" aria-label="Blockchain illustrations">
+      <div class="visual">
+        <svg class="network" viewBox="0 0 320 150" role="img" aria-label="Abstract connected blockchain nodes">
+          <g stroke="#50d5d1" stroke-width="1.5" fill="none" opacity=".8">
+            <path d="M15 35L80 20L132 62L205 25L285 65M15 35L42 115L132 62L155 130L245 112L285 65M80 20L95 95L205 25L245 112M42 115L95 95L155 130L205 25"/>
+            <circle cx="15" cy="35" r="9"/><circle cx="80" cy="20" r="7"/><circle cx="132" cy="62" r="12"/><circle cx="205" cy="25" r="8"/><circle cx="285" cy="65" r="11"/><circle cx="42" cy="115" r="8"/><circle cx="95" cy="95" r="7"/><circle cx="155" cy="130" r="9"/><circle cx="245" cy="112" r="10"/>
+          </g>
+        </svg>
+      </div>
+      <div class="visual">
+        <svg class="network" viewBox="0 0 320 150" role="img" aria-label="Abstract decentralized network">
+          <g fill="#e6e9ae" opacity=".9">
+            <circle cx="50" cy="40" r="5"/><circle cx="95" cy="25" r="7"/><circle cx="145" cy="43" r="5"/><circle cx="205" cy="25" r="8"/><circle cx="265" cy="45" r="5"/><circle cx="75" cy="90" r="8"/><circle cx="130" cy="82" r="6"/><circle cx="185" cy="90" r="8"/><circle cx="245" cy="95" r="7"/><circle cx="110" cy="125" r="5"/><circle cx="220" cy="130" r="5"/>
+          </g>
+          <g stroke="#e6e9ae" opacity=".45"><path d="M50 40L95 25L145 43L205 25L265 45M50 40L75 90L130 82L185 90L245 95L265 45M75 90L110 125L185 90L220 130L245 95"/></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>Web3, without the confusion.</h2>
+      <p>This starter page is a front-end template. It does not claim that rewards are available and it does not move tokens. Add verified programme details and audited smart-contract functionality before offering financial actions.</p>
+      <div class="cards">
+        <article class="card"><h3>Connect transparently</h3><p>Wallet connection requests access to your public account address only. Never enter a recovery phrase into a website.</p></article>
+        <article class="card"><h3>Understand rewards</h3><p>Publish eligibility, reward amounts, timing and official contract addresses before launching a rewards programme.</p></article>
+        <article class="card"><h3>Plan migrations</h3><p>Explain what is changing, which network is involved, and what each transaction will do before asking users to sign.</p></article>
+      </div>
+    </section>
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer><span>© <span id="year"></span> OpenChain. Starter template.</span><span>Built for clarity and user control.</span></footer>
+
+  <script>
+    const connectBtn = document.getElementById('connectBtn');
+    const walletStatus = document.getElementById('walletStatus');
+    const notice = document.getElementById('notice');
+    function showNotice(message){ notice.textContent = message; notice.classList.add('show'); notice.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+    connectBtn.addEventListener('click', async () => {
+      if (!window.ethereum) {
+        showNotice('No browser wallet was detected. You can install a reputable wallet such as MetaMask, then reload this page. This page never asks for your recovery phrase.');
+        return;
+      }
+      try {
+        const accounts = await window.ethereum.request({method:'eth_requestAccounts'});
+        if (accounts && accounts.length) {
+          const short = accounts[0].slice(0,6) + '…' + accounts[0].slice(-4);
+          walletStatus.textContent = 'Connected: ' + short;
+          connectBtn.textContent = 'Wallet Connected';
+          showNotice('Wallet connected for public address display only. No transaction has been requested.');
+        }
+      } catch (error) {
+        showNotice(error && error.code === 4001 ? 'Connection request was rejected in your wallet.' : 'Could not connect. Please try again from your wallet browser.');
+      }
+    });
+    document.getElementById('rewardsBtn').addEventListener('click', () => showNotice('Rewards are not configured in this starter site. Add a real programme, published eligibility rules and a verified contract before enabling claims.'));
+    document.getElementById('migrationBtn').addEventListener('click', () => showNotice('Migration is informational only in this starter site. No assets are moved and no transaction is requested.'));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    if (window.ethereum) {
+      window.ethereum.on?.('accountsChanged', accounts => {
+        if (!accounts.length) { walletStatus.textContent = 'Wallet not connected'; connectBtn.textContent = 'Connect Wallet'; }
+        else walletStatus.textContent = 'Connected: ' + accounts[0].slice(0,6) + '…' + accounts[0].slice(-4);
+      });
+    }
+  </script>
+</body>
+</html>
